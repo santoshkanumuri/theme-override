@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Theme Override</title>
+    <link rel="stylesheet" href="popup.css">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self';">
+    
+    <!-- Optional: set initial color-scheme to reduce flash -->
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#667eea">
+    
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Theme Override</h1>
+            <p class="site-url loading" id="currentSite">Loading...</p>
+        </div>
+        
+        <div class="theme-section">
+            <div class="current-mode">
+                <span id="currentModeText">System Default</span>
+            </div>
+            
+            <div class="theme-options">
+                <div class="theme-option">
+                    <input type="radio" id="light" name="theme" value="light">
+                    <label for="light" class="theme-label">
+                        <div class="theme-icon" aria-hidden="true">☀️</div>
+                        <span class="theme-name">Light</span>
+                    </label>
+                </div>
+                
+                <div class="theme-option">
+                    <input type="radio" id="dark" name="theme" value="dark">
+                    <label for="dark" class="theme-label">
+                        <div class="theme-icon" aria-hidden="true">🌙</div>
+                        <span class="theme-name">Dark</span>
+                    </label>
+                </div>
+                
+                <div class="theme-option">
+                    <input type="radio" id="system" name="theme" value="system" checked>
+                    <label for="system" class="theme-label">
+                        <div class="theme-icon" aria-hidden="true">🖥️</div>
+                        <span class="theme-name">System</span>
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="popup1.js"></script>
+</body>
+</html>
+

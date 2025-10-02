@@ -1,0 +1,64 @@
+<!-- This is a placeholder. For the actual extension, you'll need proper PNG files. -->
+<!-- See README.md in this folder for conversion instructions. -->
+
+<!-- For now, here's a simple HTML file that can generate the icons -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Icon Generator</title>
+</head>
+<body>
+    <canvas id="canvas" width="128" height="128" style="border: 1px solid #000;"></canvas>
+    <br>
+    <button onclick="downloadIcon(16)">Download 16px</button>
+    <button onclick="downloadIcon(32)">Download 32px</button>
+    <button onclick="downloadIcon(48)">Download 48px</button>
+    <button onclick="downloadIcon(128)">Download 128px</button>
+
+    <script>
+        function createIcon(size) {
+            const canvas = document.getElementById('canvas');
+            const ctx = canvas.getContext('2d');
+            
+            canvas.width = size;
+            canvas.height = size;
+            
+            // Create gradient background
+            const gradient = ctx.createLinearGradient(0, 0, size, size);
+            gradient.addColorStop(0, '#667eea');
+            gradient.addColorStop(1, '#764ba2');
+            
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, size, size);
+            
+            // Add sun/moon symbol
+            const center = size / 2;
+            const radius = size * 0.3;
+            
+            // Sun (left half)
+            ctx.fillStyle = '#FFD700';
+            ctx.beginPath();
+            ctx.arc(center * 0.7, center, radius * 0.6, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // Moon (right half)
+            ctx.fillStyle = '#4A5568';
+            ctx.beginPath();
+            ctx.arc(center * 1.3, center, radius * 0.6, 0, Math.PI * 2);
+            ctx.fill();
+        }
+        
+        function downloadIcon(size) {
+            createIcon(size);
+            const canvas = document.getElementById('canvas');
+            const link = document.createElement('a');
+            link.download = `icon${size}.png`;
+            link.href = canvas.toDataURL();
+            link.click();
+        }
+        
+        // Create initial 128px icon
+        createIcon(128);
+    </script>
+</body>
+</html>
